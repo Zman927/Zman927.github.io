@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>허진오</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#edf2fb; --band:#e2eafc; --band2:#d7e3fc; --border:#ccdbfd; --deco:#abc4ff;
+  --card:#fbfcff; --ink:#141d34; --text:#303d5a; --muted:#535f7a; --accent:#2d58be;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font:14.5px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--text);word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:860px;margin:32px auto;background:#fff;border:1px solid var(--border);border-radius:14px;padding:44px 52px}
+strong{color:var(--ink)}
+a{color:var(--accent);text-decoration:none}
+p{margin:8px 0}
+
+/* 머리말 */
+.doc-label{display:inline-block;margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.head{padding-bottom:22px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.head h2{font-size:30px;color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
+.contact{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}
+.contact li{display:flex;gap:10px;font-size:13.5px;min-width:0}
+.contact li strong{flex:0 0 72px;color:var(--muted);font-weight:600}
+.contact li span{overflow-wrap:anywhere}
+.intro{background:var(--band);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:0}
+
+/* 섹션 */
+section.sec{margin-top:34px}
+section.sec>h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px;color:var(--ink);
+  margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+section.sec>h2::before{content:"";align-self:center;width:6px;height:18px;border-radius:2px;background:var(--accent)}
+.tag{font-size:11.5px;font-weight:600;color:var(--accent);background:var(--band);border:1px solid var(--border);
+  border-radius:999px;padding:1px 10px}
+
+/* 사례 카드 */
+section.case{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px 14px}
+section.case>h2{border-bottom-color:var(--band2)}
+
+/* 표 */
+table{border-collapse:separate;border-spacing:0;width:100%;margin:10px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:13.5px}
+th,td{padding:9px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--band2)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--band2);color:var(--ink);font-weight:700}
+thead th:empty{display:none}
+thead tr:has(th:empty){display:none}
+td:first-child{background:var(--bg);font-weight:600;color:var(--ink);width:24%}
+td:first-child small{font-weight:400;color:var(--muted);font-size:12px}
+td+td{border-left:1px solid var(--band2)}
+
+/* 사례 2 같은 목록 카드 */
+section.sec>ul{list-style:none;padding:0;margin:8px 0}
+section.sec>ul>li{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;background:#fff;
+  padding:10px 14px;margin:10px 0;break-inside:avoid}
+section.sec>ul>li>strong:first-child{display:block;font-size:14.5px;margin-bottom:4px}
+section.sec>ul>li ul{margin:4px 0 0;padding-left:18px}
+section.sec>ul>li ul li{margin:2px 0}
+section.sec>ul>li ul li::marker{color:var(--deco)}
+
+/* 문제-해결 카드 (굵은 제목 + 하위 목록) */
+ul.cards{list-style:none;padding:0;margin:8px 0}
+li.card{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;background:#fff;padding:10px 14px;margin:10px 0;break-inside:avoid}
+li.card>strong:first-child{display:block;font-size:14.5px;margin-bottom:4px}
+li.card ul{margin:4px 0 0;padding-left:18px}
+li.card ul li{margin:2px 0}
+li.card ul li::marker{color:var(--deco)}
+
+/* 프로젝트 */
+.project{border-top:1px dashed var(--border);padding-top:14px;margin-top:16px}
+.project:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.project h3{font-size:16px;color:var(--ink);margin:0 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 0;font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.meta span+span::before{content:"";display:inline-block;width:1px;height:10px;background:var(--border);margin:0 10px}
+.result{background:var(--band);border-radius:8px;padding:8px 12px;font-size:13.5px}
+figure{margin:12px 0 4px}
+figure img{width:100%;border:1px solid var(--border);border-radius:8px}
+figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+
+@media screen and (max-width:640px){
+  .page{margin:0;border:0;border-radius:0;padding:28px 16px}
+  .contact{grid-template-columns:1fr}
+  td{overflow-wrap:anywhere}
+  td:first-child{width:auto}
+}
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  html{background:#fff}
+  .page{margin:0;border:0;padding:0;max-width:none}
+  body{font-size:10pt;line-height:1.5}
+  section.sec{margin-top:14px}
+  section.case{padding:12px 16px 8px}
+  .head{padding-bottom:14px}
+  .head h2{font-size:24px;margin-bottom:8px}
+  .contact{margin-bottom:10px}
+  section.sec>h2{font-size:14pt;margin-bottom:8px;padding-bottom:5px}
+  th,td{padding:6px 10px}
+  table{margin:6px 0}
+  section.sec>ul>li,li.card{padding:7px 12px;margin:7px 0}
+  p{margin:5px 0}
+  table,.result,.contact li{font-size:9.5pt}
+  tr,figure{break-inside:avoid}
+  figure img{max-height:240px;object-fit:cover;object-position:top}
+  h2,h3{break-after:avoid}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head><body><main class="page" id="c"></main>
+<script id="md" type="text/markdown"># 기술영업 이력서
+
+## 허진오
+
+- **이메일** wlddj67@gmail.com
+- **GitHub** https://github.com/Zman927
+- **포트폴리오** https://zman927.github.io
+
+컴퓨터보안공학을 전공하고 서버를 직접 만들고 배포해 봐서, 보안 솔루션이 어디에 들어가 무엇을 막는지 엔지니어의 말로 이해할 수 있습니다. 2021년부터 아르바이트를 쉬지 않고 하며 사람을 상대해 왔고, 연구 발표로 학술대회 우수논문에 선정됐습니다. 고객의 문제를 듣고 기술을 쉬운 말로 풀어 맞는 솔루션을 제안하는 기술영업이 되고 싶습니다.
+
+## 핵심 역량
+
+| 역량 | 근거 |
+|---|---|
+| 사람을 상대하는 일 | 2021년부터 지금까지 아르바이트를 쉬지 않고 하며 고객을 응대 |
+| 어려운 기술을 쉽게 설명 | 보안 검사 도구가 놓치는 파일을 실험으로 확인한 연구를 발표해 2026 추계공동학술대회 학부 부문 우수논문 선정. 성인 대상 영어 스터디 리더 |
+| 고객 요구를 정리해 반영 | 팀 프로젝트 시연에서 받은 요구를 누가, 무엇을, 어디까지로 정리해 기능이나 확인 테스트로 반영 |
+| 보안 솔루션 이해 | 시스템보안 수업에서 UTM(방화벽, IPS, VPN), 웹방화벽, DB 접근제어, 메일 보안, EDR, DLP를 망 구간과 열어 둔 포트에 맞춰 배치하는 다층 방어 구성을 학습. 개인 프로젝트에서 보안 검사 도구를 CI에 직접 붙여 운영 |
+| 엔지니어와 같은 말로 소통 | 백엔드 개발, Docker와 쿠버네티스 배포를 직접 해 봐서 기술팀이 말하는 문제와 일정을 이해 |
+| 문서 작성 | 팀 프로젝트에서 제 PR 68건 중 63건에 배경, 변경, 확인 방법을 정리. PowerPoint, Excel |
+| 현장 이동 | 1종 보통 운전면허. 고객사 방문과 외근 가능 |
+
+## 경험
+
+### 고객 요구를 받아 정리하고 반영
+
+*멀티테넌트 인사관리 시스템 (캡스톤디자인 4인 팀, 2026.09 ~ 진행 중)*
+
+교수님과 팀 앞에서 두 차례 시연하며 받은 요구를 그대로 만들지 않고, 실제로 무엇이 필요한지부터 정리했습니다.
+
+| 받은 요구 (10/15 시연) | 정리해서 반영한 내용 |
+|---|---|
+| 직원 연락처를 볼 수 있어야 한다 | 누가(인사팀과 팀장 이상, 전 직원), 무엇을(이름, 직급, 전화번호) 볼지 정해 조회 기능으로 |
+| 수당이나 공제를 바꾸면 명세서에 바로 반영되는지 (교수님 질문) | 새 기능 요청이 아니라 "제대로 되는지 확인하고 싶다"는 요구로 보고, 4가지 경우를 테스트로 확인 |
+| 직원 등록 때 연봉도 입력할 수 있어야 한다 | 시연 녹화를 다시 보며 빠진 연봉 입력을 찾아 추가 |
+
+### 연구를 발표해 우수논문 선정
+
+*사단법인 한국기술이전사업화학회 2026 추계공동학술대회 (2026.11)*
+
+- 보안 검사를 통과한 컨테이너 이미지가 정말 안전한지를 실험으로 따져 본 연구입니다. 보안 검사 도구 3종이 이미지에 들어간 폴리글롯 파일 36개 중 2개만 탐지한다는 결과를 「컨테이너 이미지 보안 검증의 범위와 과제」로 발표했고, 학부 부문 우수논문으로 선정됐습니다.
+- 같은 연구를 정리한 논문을 디지털산업정보학회 논문지에 투고할 예정입니다.
+
+## 프로젝트
+
+| 프로젝트 | 기간과 역할 | 결과 |
+|---|---|---|
+| [멀티테넌트 인사관리 시스템](https://github.com/Keobon/nexus-hr-system) | 2026.09 ~ 진행 중, 캡스톤디자인 4인 팀, 백엔드 담당 | 여러 회사가 함께 쓰는 인사, 급여 서비스. PR 68건 머지 |
+| [취약점 관리 API 서버](https://github.com/Zman927/vuln-tracker) | 2026.08, 개인 프로젝트 | 컨테이너로 만들어 로컬 쿠버네티스에 배포하고 보안 검사를 CI에 연결 |
+| [웹 해킹 보안 교육 플랫폼](https://github.com/Zman927/ZeroDayLab) | 2025.03 ~ 2025.12, 캡스톤디자인 4인 팀, 프론트엔드 담당 | 교내 캡스톤디자인 경진대회 본선 진출 |
+
+## 기술 이해
+
+| 영역 | 내용 |
+|---|---|
+| 보안 솔루션 | UTM(방화벽, IPS, VPN), 웹방화벽, DB 접근제어, EDR, DLP의 역할과 배치. 컨테이너 이미지 보안 검사(Trivy) |
+| 인프라 | Linux, Docker, Kubernetes, VPN(Tailscale), TCP/IP와 DNS 기초 |
+| 개발 | Java, Spring Boot, Node.js, PostgreSQL |
+| 업무 도구 | PowerPoint, Excel, Notion |
+
+## 어학
+
+| 언어 | 수준 | 경험 | 기간 |
+|---|---|---|---|
+| 중국어 | 일상 대화 가능 | 중국 심양에서 유학 | 2017.07 ~ 2020.11 |
+| 영어 | 일상 대화 가능 | 성인이 된 후 독학, 성인 대상 영어 스터디 Culcom 스터디 리더 | 2025.03 ~ 2025.09 (리더) |
+
+## 학력과 면허
+
+- 명지전문대학교 컴퓨터보안공학 전공심화과정 (졸업 예정 2027.02)
+- 명지전문대학교 컴퓨터보안공학과 졸업 (전문학사, 2025.02)
+- 1종 보통 운전면허
+</script>
+<script>
+const c=document.getElementById('c');
+c.innerHTML=marked.parse(document.getElementById('md').textContent);
+// h1 -> 작은 문서 라벨
+const h1=c.querySelector('h1'); if(h1){document.title='허진오 '+h1.textContent;const s=document.createElement('p');s.className='doc-label';s.textContent=h1.textContent;h1.replaceWith(s);}
+// h2 단위로 섹션 묶기
+[...c.querySelectorAll(':scope>h2')].forEach((h,i)=>{
+  const sec=document.createElement('section');
+  sec.className=i===0?'head':'sec'+(/^사례/.test(h.textContent)?' case':'');
+  h.before(sec); let n=h; const nodes=[];
+  while(n&&!(n!==h&&n.tagName==='H2')){nodes.push(n);n=n.nextElementSibling;}
+  nodes.forEach(x=>sec.appendChild(x));
+});
+// 머리말: 연락처 목록, 소개 문단
+const head=c.querySelector('.head');
+if(head){const ul=head.querySelector('ul'); if(ul){ul.className='contact';
+  ul.querySelectorAll('li').forEach(li=>{const st=li.querySelector('strong');const rest=li.innerHTML.replace(st.outerHTML,'').trim();li.innerHTML=st.outerHTML+'<span>'+rest+'</span>';});}
+  head.querySelectorAll('p').forEach(p=>p.classList.add('intro'));}
+// 사례 부제(이탤릭 한 줄)를 제목 옆 태그로
+c.querySelectorAll('section.sec>h2+p').forEach(p=>{
+  if(p.children.length===1&&p.firstElementChild.tagName==='EM'&&p.textContent.trim()===p.firstElementChild.textContent.trim()){
+    const t=document.createElement('span');t.className='tag';t.textContent=p.textContent.trim();p.previousElementSibling.appendChild(t);p.remove();}
+});
+// 굵은 제목 + 하위 목록인 항목은 카드로
+c.querySelectorAll('li').forEach(li=>{const f=li.firstElementChild;if(f&&f.tagName==='STRONG'&&li.querySelector(':scope>ul')){li.classList.add('card');li.parentElement.classList.add('cards');}});
+// 결과 줄
+c.querySelectorAll('p').forEach(p=>{const s=p.firstElementChild;if(s&&s.tagName==='STRONG'&&/^결과/.test(s.textContent)&&p.innerHTML.trim().startsWith('<strong>'))p.classList.add('result');});
+// 프로젝트: h3 단위로 묶고 메타 줄 나누기
+c.querySelectorAll('section.sec h3').forEach(h=>{
+  const box=document.createElement('div');box.className='project';h.before(box);
+  let n=h;const nodes=[];while(n&&!(n!==h&&/^H[23]$/.test(n.tagName))){nodes.push(n);n=n.nextElementSibling;}
+  nodes.forEach(x=>box.appendChild(x));
+  const m=h.nextElementSibling;
+  if(m&&m.tagName==='P'&&m.textContent.includes(' | ')){m.className='meta';m.innerHTML=m.innerHTML.split(' | ').map(x=>'<span>'+x+'</span>').join('');}
+});
+// 이미지 + 캡션 -> figure
+c.querySelectorAll('p>img').forEach(img=>{
+  const p=img.parentElement;const cap=p.nextElementSibling;const f=document.createElement('figure');
+  f.appendChild(img);
+  if(cap&&cap.tagName==='P'&&cap.children.length===1&&cap.firstElementChild.tagName==='EM'){const fc=document.createElement('figcaption');fc.innerHTML=cap.firstElementChild.innerHTML;f.appendChild(fc);cap.remove();}
+  p.replaceWith(f);
+});
+</script></body></html>
